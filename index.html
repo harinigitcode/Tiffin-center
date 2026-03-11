@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>South Indian Restaurant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <h1>Harini Tiffin Center</h1>
+      <p>Fresh • Hot • Authentic</p>
+    </div>
+    <div class="top-actions">
+      <button id="printBillBtn" class="btn secondary">Print Bill</button>
+      <button id="clearCartBtn" class="btn danger">Clear Cart</button>
+      <button id="payNowBtn" class="btn primary">Pay Now (QR)</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel menu-panel">
+      <h2>Menu</h2>
+      <div id="menuGrid" class="menu-grid"></div>
+    </section>
+
+    <section class="panel cart-panel">
+      <h2>Cart / Bill</h2>
+      <div id="billArea">
+        <div class="bill-header">
+          <h3>Harini Tiffin Center</h3>
+          <p id="billDate"></p>
+        </div>
+        <table class="bill-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cartItems"></tbody>
+        </table>
+        <div class="bill-footer">
+          <div class="bill-total">
+            <span>Total:</span>
+            <span id="billTotal">₹0.00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="panel manage-panel">
+    <div class="manage-columns">
+      <div>
+        <h2>Manage Menu (CRUD)</h2>
+        <form id="menuForm" class="menu-form">
+          <input type="hidden" id="menuItemId" />
+          <div class="field">
+            <label for="menuName">Name</label>
+            <input type="text" id="menuName" placeholder="Item name" required />
+          </div>
+          <div class="field">
+            <label for="menuPrice">Price (₹)</label>
+            <input type="number" id="menuPrice" min="1" step="1" required />
+          </div>
+          <div class="field">
+            <label for="menuImage">Image URL</label>
+            <input type="url" id="menuImage" placeholder="https://example.com/idly.jpg" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="saveMenuBtn">Save Item</button>
+            <button type="button" class="btn secondary" id="resetMenuFormBtn">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div>
+        <h3>Current Menu Items</h3>
+        <table class="manage-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Price</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="manageMenuBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel report-panel">
+    <h2>Monthly Sales Report</h2>
+    <button id="refreshReportBtn" class="btn secondary small">Refresh Report</button>
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Total Sales (₹)</th>
+          <th>Bills Count</th>
+        </tr>
+      </thead>
+      <tbody id="salesReportBody">
+        <tr>
+          <td colspan="3" class="muted">No data yet. Complete a payment to record sales.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- QR Code Modal -->
+  <div id="qrModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Scan & Pay</h2>
+      <p>Scan this QR code to pay the bill.</p>
+      <div class="qr-box">
+        <!-- Placeholder QR image; replace with your actual payment QR -->
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=UPI-HARINI-TIFFIN"
+          alt="Payment QR"
+        />
+      </div>
+      <p class="muted small">
+        After payment is completed, click "Payment Received" to save this bill to monthly sales.
+      </p>
+      <div class="modal-actions">
+        <button id="qrConfirmBtn" class="btn primary">Payment Received</button>
+        <button id="qrCancelBtn" class="btn secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
